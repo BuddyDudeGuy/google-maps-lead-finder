@@ -154,6 +154,31 @@ def _print_error(message: str) -> None:
     print(message)
 
 
+def _print_welcome() -> None:
+    print("Lead Finder - Google Places (no-website leads)")
+    print()
+    print("Modes:")
+    print("- Default: interactive prompts with normal progress output.")
+    print("- --quiet: minimal output (errors + final file path).")
+    print("- --verbose: extra detail (API status, retries, geo bounds).")
+    print("- --dry-run: show planned queries and cost estimate, no API calls.")
+    print()
+    print("Advanced options:")
+    print("- --min-rating N  Minimum rating filter (default 4.0)")
+    print("- --min-reviews N Minimum review count filter (default 10)")
+    print("- --bias-radius N Search bias radius in meters (default 5000)")
+    print("- --max-queries N Cap on text queries (default 25)")
+    print()
+    print("API key:")
+    print("- Primary: config/lead_finder.config.json (google_api_key)")
+    print("- Fallback: environment variable GOOGLE_MAPS_API_KEY")
+    print()
+    print("Examples:")
+    print("- python src\\lead_finder.py --help")
+    print("- python src\\lead_finder.py --dry-run --verbose")
+    print()
+
+
 def _sanitize_filename(text: str) -> str:
     cleaned = re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
     return cleaned or "area"
@@ -385,7 +410,9 @@ def main() -> int:
     args = _parse_args()
     verbosity = "quiet" if args.quiet else "verbose" if args.verbose else "normal"
 
-    _print_info("Lead Finder - Google Places (no-website leads)", verbosity)
+    _print_welcome()
+    if os.getenv("LEAD_FINDER_INTRO_ONLY") == "1":
+        return 0
 
     neighborhood = args.area
     if not neighborhood:
