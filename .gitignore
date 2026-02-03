@@ -1,0 +1,9 @@
+outputs/
+*.xlsx
+*.csv
+config/lead_finder.config.json
+last_run_output.txt
+__pycache__/
+*.pyc
+__tmp_*
+.env
